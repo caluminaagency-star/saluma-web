@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saluma Nails Spa — Arte & Bienestar</title>
+  <meta name="description" content="Saluma Nails Spa: un espacio de belleza, bienestar y elegancia en Chinchiná, Caldas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================
+       VARIABLES & RESET
+    ============================================= */
+    :root {
+      --white: #FDFBF8;
+      --nude: #E8D5C4;
+      --beige: #F2E8DC;
+      --beige-dark: #D9C4AE;
+      --gold: #C9A96E;
+      --gold-light: #E2C99A;
+      --gold-dark: #9E7A45;
+      --rose: #E8C5C0;
+      --rose-deep: #C4948A;
+      --brown: #6B4F3A;
+      --dark: #1A1410;
+      --charcoal: #2C2219;
+      --overlay: rgba(18, 12, 8, 0.52);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Jost', sans-serif;
+      --transition: all 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--white);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+      mix-blend-mode: multiply;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+      opacity: 0.6;
+    }
+    .cursor.hover { width: 16px; height: 16px; background: var(--rose-deep); }
+    .cursor-ring.hover { width: 52px; height: 52px; opacity: 0.3; }
+
+    img, video { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: none; border: none; background: none; font-family: var(--font-sans); }
+    ul { list-style: none; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+    /* =============================================
+       TYPOGRAPHY
+    ============================================= */
+    .serif { font-family: var(--font-serif); }
+    .sans { font-family: var(--font-sans); }
+
+    h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; line-height: 1.15; }
+
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1.12;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--brown);
+      line-height: 1.75;
+      max-width: 560px;
+      margin-top: 1.2rem;
+    }
+
+    /* =============================================
+       BUTTONS
+    ============================================= */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.9rem 2.2rem;
+      background: var(--gold);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--gold-dark);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 0;
+    }
+    .btn-primary:hover::before { transform: scaleX(1); }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.88rem 2.1rem;
+      border: 1px solid rgba(255,255,255,0.55);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.85);
+    }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 0;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      border-bottom: 1px solid var(--gold-light);
+      transition: var(--transition);
+    }
+    .btn-ghost:hover { color: var(--gold); border-color: var(--gold); letter-spacing: 0.18em; }
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.6rem 0;
+      transition: var(--transition);
+    }
+    .navbar.scrolled {
+      background: rgba(253, 251, 248, 0.97);
+      backdrop-filter: blur(12px);
+      padding: 1rem 0;
+      box-shadow: 0 1px 0 var(--beige-dark);
+    }
+    .navbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      transition: var(--transition);
+    }
+    .navbar.scrolled .nav-logo { color: var(--charcoal); }
+    .nav-logo em {
+      font-style: italic;
+      color: var(--gold-light);
+      font-size: 0.78em;
+      display: block;
+      letter-spacing: 0.18em;
+      font-family: var(--font-sans);
+      font-weight: 300;
+    }
+    .navbar.scrolled .nav-logo em { color: var(--gold); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2.4rem;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0; right: 0; height: 1px;
+      background: var(--gold-light);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a:hover { color: rgba(255,255,255,1); }
+    .navbar.scrolled .nav-links a { color: var(--brown); }
+    .navbar.scrolled .nav-links a:hover { color: var(--gold-dark); }
+
+    .nav-cta {
+      padding: 0.65rem 1.5rem;
+      background: var(--gold);
+      color: var(--white) !important;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--gold-dark) !important; color: var(--white) !important; }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column; gap: 5px;
+      background: none; border: none; padding: 4px;
+    }
+    .nav-toggle span {
+      display: block; width: 24px; height: 1px;
+      background: var(--white);
+      transition: var(--transition);
+    }
+    .navbar.scrolled .nav-toggle span { background: var(--charcoal); }
+
+    /* Mobile nav */
+    .nav-mobile {
+      display: none;
+      position: fixed; inset: 0; z-index: 999;
+      background: var(--white);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 2.4rem;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--charcoal);
+      letter-spacing: 0.04em;
+      transition: var(--transition);
+    }
+    .nav-mobile a:hover { color: var(--gold); }
+    .nav-mobile .close-btn {
+      position: absolute; top: 2rem; right: 2rem;
+      font-size: 1.8rem;
+      color: var(--charcoal);
+    }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    #hero {
+      position: relative;
+      height: 100vh; min-height: 680px;
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-video-wrap {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-video-wrap video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* Overlay that covers bottom text in video */
+    .hero-video-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(18,12,8,0.18) 0%,
+        rgba(18,12,8,0.38) 50%,
+        rgba(18,12,8,0.72) 100%
+      );
+      z-index: 1;
+    }
+    /* Bottom bar that hides any watermark/text in video */
+    .hero-bottom-cover {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 18%;
+      background: linear-gradient(to top, rgba(18,12,8,0.9) 0%, rgba(18,12,8,0) 100%);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative; z-index: 3;
+      padding: 0 0 6rem;
+      width: 100%;
+    }
+    .hero-content .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: flex-end;
+    }
+
+    .hero-left { }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.8rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block; width: 32px; height: 1px;
+      background: var(--gold-light);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      margin-top: 1.4rem;
+      line-height: 1.7;
+      max-width: 400px;
+    }
+
+    .hero-actions {
+      display: flex; align-items: center; gap: 1.2rem;
+      margin-top: 2.6rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-right {
+      display: flex; flex-direction: column; align-items: flex-end;
+    }
+    .hero-badge {
+      width: 120px; height: 120px;
+      border: 1px solid rgba(201,169,110,0.5);
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      animation: spin-slow 16s linear infinite;
+    }
+    .hero-badge-text {
+      font-family: var(--font-serif);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      line-height: 1.6;
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    }
+    .scroll-hint span {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: scroll-pulse 2s ease-in-out infinite;
+    }
+    @keyframes scroll-pulse {
+      0%, 100% { opacity: 0.5; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(0.7); }
+    }
+
+    /* =============================================
+       INTRO STRIP
+    ============================================= */
+    .intro-strip {
+      background: var(--gold);
+      padding: 1.1rem 0;
+      overflow: hidden;
+    }
+    .intro-strip-inner {
+      display: flex; gap: 4rem;
+      animation: marquee 22s linear infinite;
+      white-space: nowrap;
+    }
+    .intro-strip-item {
+      display: inline-flex; align-items: center; gap: 1rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .intro-strip-item svg { opacity: 0.7; flex-shrink: 0; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* =============================================
+       ABOUT / NOSOTROS
+    ============================================= */
+    #nosotros {
+      padding: 8rem 0;
+      background: var(--white);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image-main {
+      width: 100%; aspect-ratio: 4/5;
+      background: var(--beige);
+      overflow: hidden;
+      position: relative;
+    }
+    .about-image-main img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: sepia(12%) saturate(0.9);
+    }
+    .about-image-main .placeholder-img {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--beige) 0%, var(--nude) 50%, var(--rose) 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.8rem;
+    }
+    .about-image-accent {
+      position: absolute;
+      bottom: -2.5rem; right: -2.5rem;
+      width: 55%;
+      border: 8px solid var(--white);
+      background: var(--nude);
+      overflow: hidden;
+      aspect-ratio: 1/1;
+    }
+    .about-image-accent .placeholder-img {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--rose) 0%, var(--nude) 100%);
+    }
+
+    .about-text { padding-left: 1rem; }
+    .about-text .section-title { margin-bottom: 1.5rem; }
+    .about-text p {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--brown);
+      line-height: 1.85;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-pillars {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .pillar {
+      padding: 1.6rem;
+      border: 1px solid var(--beige-dark);
+      background: var(--beige);
+      transition: var(--transition);
+    }
+    .pillar:hover {
+      border-color: var(--gold-light);
+      background: #FDF6EF;
+    }
+    .pillar-icon {
+      width: 38px; height: 38px;
+      margin-bottom: 0.8rem;
+      color: var(--gold);
+    }
+    .pillar h4 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 0.4rem;
+    }
+    .pillar p {
+      font-size: 0.85rem !important;
+      margin-bottom: 0 !important;
+      line-height: 1.6 !important;
+    }
+
+    /* =============================================
+       SERVICIOS
+    ============================================= */
+    #servicios {
+      padding: 8rem 0;
+      background: var(--beige);
+    }
+    .services-header {
+      display: flex; align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 4rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--beige-dark);
+    }
+    .service-card {
+      background: var(--white);
+      padding: 2.8rem 2.2rem;
+      position: relative; overflow: hidden;
+      transition: var(--transition);
+      cursor: none;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover { background: #FDF6EF; }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover .service-number { color: var(--gold); }
+
+    .service-number {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--beige-dark);
+      line-height: 1;
+      margin-bottom: 1.2rem;
+      transition: var(--transition);
+    }
+    .service-icon {
+      width: 44px; height: 44px;
+      margin-bottom: 1.2rem;
+      color: var(--gold);
+    }
+    .service-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 0.75rem;
+    }
+    .service-card p {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--brown);
+      line-height: 1.75;
+    }
+
+    /* =============================================
+       EXPERIENCIA
+    ============================================= */
+    #experiencia {
+      padding: 8rem 0;
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+    #experiencia::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+    }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .exp-text .section-label { color: var(--gold-light); }
+    .exp-text .section-title { color: var(--white); }
+    .exp-text .section-subtitle { color: rgba(255,255,255,0.55); }
+
+    .exp-steps {
+      margin-top: 3rem;
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .exp-step {
+      display: flex; gap: 1.5rem;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: var(--transition);
+    }
+    .exp-step:last-child { border-bottom: none; }
+    .exp-step:hover .step-num { color: var(--gold); border-color: var(--gold); }
+    .step-num {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: rgba(201,169,110,0.4);
+      border: 1px solid rgba(201,169,110,0.2);
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+    .step-body h4 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .step-body p {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+
+    .exp-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0.8rem;
+    }
+    .exp-img {
+      background: rgba(255,255,255,0.04);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+    .exp-img:first-child {
+      grid-row: 1 / 3;
+      aspect-ratio: auto;
+    }
+    .exp-img .placeholder-img {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.15);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .exp-img:nth-child(1) .placeholder-img {
+      background: linear-gradient(160deg, rgba(201,169,110,0.12), rgba(228,197,192,0.08));
+    }
+    .exp-img:nth-child(2) .placeholder-img {
+      background: linear-gradient(160deg, rgba(228,197,192,0.1), rgba(201,169,110,0.06));
+    }
+    .exp-img:nth-child(3) .placeholder-img {
+      background: linear-gradient(160deg, rgba(201,169,110,0.06), rgba(228,197,192,0.12));
+    }
+
+    /* =============================================
+       STATS / NUMBERS
+    ============================================= */
+    .stats-section {
+      padding: 5rem 0;
+      background: var(--gold);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .stat-item {
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.2);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-top: 0.6rem;
+    }
+
+    /* =============================================
+       BLOG
+    ============================================= */
+    #blog {
+      padding: 8rem 0;
+      background: var(--white);
+    }
+    .blog-header {
+      display: flex; align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 4rem;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .blog-card {
+      display: flex; flex-direction: column;
+      transition: var(--transition);
+      cursor: none;
+    }
+    .blog-card:hover .blog-img-wrap img { transform: scale(1.04); }
+    .blog-card:hover .blog-card-title { color: var(--gold-dark); }
+
+    .blog-img-wrap {
+      aspect-ratio: 4/3;
+      background: var(--beige);
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+    }
+    .blog-img-wrap .placeholder-img {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--beige) 0%, var(--nude) 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--beige-dark);
+    }
+    .blog-card:first-child .blog-img-wrap { aspect-ratio: 16/10; }
+
+    .blog-meta {
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .blog-cat {
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .blog-sep { width: 1px; height: 12px; background: var(--beige-dark); }
+    .blog-date {
+      font-size: 0.75rem; color: var(--beige-dark); font-weight: 300;
+    }
+    .blog-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      line-height: 1.3;
+      margin-bottom: 0.6rem;
+      transition: var(--transition);
+    }
+    .blog-card:first-child .blog-card-title { font-size: 1.75rem; }
+    .blog-card-excerpt {
+      font-size: 0.88rem; font-weight: 300;
+      color: var(--brown); line-height: 1.7;
+      flex: 1;
+    }
+    .blog-link {
+      margin-top: 1rem;
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold-dark);
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      border-bottom: 1px solid var(--gold-light);
+      padding-bottom: 2px;
+      transition: var(--transition);
+    }
+    .blog-link:hover { color: var(--gold); letter-spacing: 0.18em; }
+
+    /* =============================================
+       AGENDAMIENTO BOT
+    ============================================= */
+    #agendar {
+      padding: 8rem 0;
+      background: var(--beige);
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .booking-text .section-title { margin-bottom: 1.5rem; }
+    .booking-text p {
+      font-size: 1rem; font-weight: 300;
+      color: var(--brown); line-height: 1.85;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Chat bot */
+    .chat-widget {
+      background: var(--white);
+      box-shadow: 0 4px 40px rgba(107,79,58,0.1);
+      overflow: hidden;
+    }
+    .chat-header {
+      background: var(--charcoal);
+      padding: 1.4rem 1.6rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .chat-avatar {
+      width: 42px; height: 42px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--white);
+      font-weight: 400;
+    }
+    .chat-agent-name {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--white);
+    }
+    .chat-agent-status {
+      font-size: 0.75rem; font-weight: 300;
+      color: var(--gold-light);
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .chat-agent-status::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #7BCB9B;
+    }
+
+    .chat-messages {
+      padding: 1.6rem;
+      display: flex; flex-direction: column; gap: 1rem;
+      max-height: 380px;
+      overflow-y: auto;
+    }
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-track { background: var(--beige); }
+    .chat-messages::-webkit-scrollbar-thumb { background: var(--nude); }
+
+    .msg {
+      display: flex; gap: 0.8rem;
+      max-width: 85%;
+    }
+    .msg.bot { align-self: flex-start; }
+    .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+
+    .msg-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      color: var(--white);
+      flex-shrink: 0;
+      align-self: flex-end;
+    }
+    .msg.user .msg-avatar { background: var(--nude); color: var(--brown); }
+
+    .msg-bubble {
+      padding: 0.85rem 1.1rem;
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.6;
+      border-radius: 2px;
+    }
+    .msg.bot .msg-bubble {
+      background: var(--beige);
+      color: var(--charcoal);
+      border-radius: 0 8px 8px 8px;
+    }
+    .msg.user .msg-bubble {
+      background: var(--gold);
+      color: var(--white);
+      border-radius: 8px 0 8px 8px;
+    }
+
+    .chat-options {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      padding: 0.5rem 1.6rem 0;
+    }
+    .chat-option-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--gold-light);
+      background: transparent;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--gold-dark);
+      cursor: none;
+      transition: var(--transition);
+      letter-spacing: 0.05em;
+    }
+    .chat-option-btn:hover {
+      background: var(--gold);
+      color: var(--white);
+      border-color: var(--gold);
+    }
+
+    .chat-input-row {
+      display: flex; gap: 0;
+      border-top: 1px solid var(--beige-dark);
+      margin-top: 1rem;
+    }
+    .chat-input {
+      flex: 1;
+      padding: 1rem 1.2rem;
+      border: none; background: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.9rem; font-weight: 300;
+      color: var(--charcoal);
+      outline: none;
+    }
+    .chat-input::placeholder { color: var(--beige-dark); }
+    .chat-send {
+      padding: 1rem 1.4rem;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: var(--transition);
+      cursor: none;
+    }
+    .chat-send:hover { background: var(--gold-dark); }
+
+    /* Typing indicator */
+    .typing {
+      display: flex; gap: 4px; align-items: center;
+      padding: 0.85rem 1.1rem;
+      background: var(--beige);
+      border-radius: 0 8px 8px 8px;
+      width: fit-content;
+    }
+    .typing span {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--beige-dark);
+      animation: bounce 1.2s infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-6px); }
+    }
+
+    /* =============================================
+       UBICACION & CONTACTO
+    ============================================= */
+    #contacto {
+      padding: 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+    }
+    .contact-info {
+      background: var(--charcoal);
+      padding: 5rem 3.5rem;
+      display: flex; flex-direction: column;
+      justify-content: center;
+    }
+    .contact-info .section-label { color: var(--gold-light); }
+    .contact-info .section-title { color: var(--white); font-size: 2.4rem; }
+
+    .contact-details {
+      margin-top: 2.5rem;
+      display: flex; flex-direction: column; gap: 1.6rem;
+    }
+    .contact-item {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+    }
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(201,169,110,0.3);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .contact-item-text small {
+      font-size: 0.7rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gold-light);
+      display: block; margin-bottom: 0.3rem;
+    }
+    .contact-item-text p {
+      font-size: 0.92rem; font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+    }
+
+    .contact-social {
+      display: flex; gap: 0.8rem;
+      margin-top: 2.5rem;
+    }
+    .social-btn {
+      width: 42px; height: 42px;
+      border: 1px solid rgba(201,169,110,0.3);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-light);
+      transition: var(--transition);
+      font-size: 1rem;
+    }
+    .social-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--white);
+    }
+
+    .wa-btn {
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-top: 2rem;
+      padding: 0.95rem 1.6rem;
+      background: #25D366;
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: var(--transition);
+      width: fit-content;
+    }
+    .wa-btn:hover { background: #1ebe5a; }
+
+    .contact-map {
+      min-height: 400px;
+    }
+    .contact-map iframe {
+      width: 100%; height: 100%; min-height: 400px;
+      border: none; filter: grayscale(20%) contrast(1.05);
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: var(--dark);
+      padding: 4rem 0 2rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 2rem;
+    }
+    .footer-brand {}
+    .footer-logo {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.3rem;
+    }
+    .footer-logo em {
+      font-style: italic;
+      font-size: 0.62em;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      display: block;
+      font-family: var(--font-sans);
+    }
+    .footer-tagline {
+      font-size: 0.88rem; font-weight: 300;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.7;
+      margin-top: 1rem;
+      max-width: 260px;
+    }
+    .footer-col h5 {
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+    }
+    .footer-col ul li + li { margin-top: 0.7rem; }
+    .footer-col ul a {
+      font-size: 0.88rem; font-weight: 300;
+      color: rgba(255,255,255,0.45);
+      transition: var(--transition);
+      letter-spacing: 0.03em;
+    }
+    .footer-col ul a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      display: flex; align-items: center;
+      justify-content: space-between;
+    }
+    .footer-copy {
+      font-size: 0.78rem; font-weight: 300;
+      color: rgba(255,255,255,0.22);
+    }
+    .footer-copy a { color: var(--gold); }
+    .footer-social {
+      display: flex; gap: 1rem;
+    }
+    .footer-social a {
+      font-size: 0.8rem; font-weight: 300;
+      color: rgba(255,255,255,0.3);
+      transition: var(--transition);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .footer-social a:hover { color: var(--gold-light); }
+
+    /* =============================================
+       FLOATING WA BUTTON
+    ============================================= */
+    .fab-wa {
+      position: fixed;
+      bottom: 2.5rem; right: 2.5rem;
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      z-index: 500;
+      transition: var(--transition);
+      cursor: none;
+    }
+    .fab-wa:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.55); }
+    .fab-wa svg { width: 28px; height: 28px; }
+
+    /* =============================================
+       ANIMATIONS / REVEAL
+    ============================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 1024px) {
+      .about-grid,
+      .exp-grid,
+      .booking-grid,
+      .blog-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .hero-content .container { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .services-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .blog-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .about-image-accent { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+      .hero-actions { gap: 0.8rem; }
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+      button { cursor: pointer; }
+      a { cursor: pointer; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 1.2rem; }
+      #nosotros, #servicios, #experiencia, #blog, #agendar { padding: 5rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="nav-logo">
+        Saluma
+        <em>Nails Spa</em>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#agendar" class="nav-cta">Reservar ahora</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="nav-mobile" id="navMobile">
+    <button class="close-btn" id="navClose" aria-label="Cerrar">✕</button>
+    <a href="#nosotros" class="mobile-link">Nosotros</a>
+    <a href="#servicios" class="mobile-link">Servicios</a>
+    <a href="#experiencia" class="mobile-link">Experiencia</a>
+    <a href="#blog" class="mobile-link">Blog</a>
+    <a href="#contacto" class="mobile-link">Contacto</a>
+    <a href="#agendar" class="mobile-link">Reservar ahora</a>
+  </div>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="hero">
+    <div class="hero-video-wrap">
+      <video autoplay loop muted playsinline>
+        <source src="https://res.cloudinary.com/dti33ihr5/video/upload/v1776716333/LOCAL_xgoflt.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="hero-bottom-cover"></div>
+
+    <div class="hero-content">
+      <div class="container">
+        <div class="hero-left">
+          <div class="hero-tag">Chinchiná, Caldas</div>
+          <h1 class="hero-title">
+            Un espacio donde<br />
+            tu belleza se<br />
+            convierte en <em>arte</em>
+          </h1>
+          <p class="hero-subtitle">
+            Relájate, renueva y resalta lo mejor de ti.<br />
+            Cada visita, una experiencia que te mereces.
+          </p>
+          <div class="hero-actions">
+            <a href="#agendar" class="btn-primary">
+              <span>Agendar cita</span>
+              <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+            </a>
+            <a href="#servicios" class="btn-outline">Ver servicios</a>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-badge">
+            <p class="hero-badge-text">
+              Arte<br />&<br />Bienestar<br />Femenino
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===================== INTRO STRIP ===================== -->
+  <div class="intro-strip" aria-hidden="true">
+    <div class="intro-strip-inner">
+      <!-- Duplicated for infinite loop effect -->
+      <span class="intro-strip-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>
+        Uñas
+      </span>
+      <span class="intro-strip-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>
+        Pedicure Spa
+      </span>
+      <span class="intro-strip-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>
+        Masajes Relajantes
+      </span>
+      <span class="intro-strip-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>
+        Limpieza Facial
+      </span>
+      <span class="intro-strip-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>
+        Diseño de Cejas
+      </span>
+      <span class="intro-strip-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>
+        Micropigmentación
+      </span>
+      <!-- Duplicado -->
+      <span class="intro-strip-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>
+        Uñas
+      </span>
+      <span class="intro-strip-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>
+        Pedicure Spa
+      </span>
+      <span class="intro-strip-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>
+        Masajes Relajantes
+      </span>
+      <span class="intro-strip-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>
+        Limpieza Facial
+      </span>
+      <span class="intro-strip-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>
+        Diseño de Cejas
+      </span>
+      <span class="intro-strip-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>
+        Micropigmentación
+      </span>
+    </div>
+  </div>
+
+  <!-- ===================== NOSOTROS ===================== -->
+  <section id="nosotros">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal">
+          <div class="about-image-main">
+            <div class="placeholder-img">
+              <!-- Reemplazar con: <img src="foto-salon.jpg" alt="Saluma Nails Spa" /> -->
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--beige-dark)" stroke-width="1">
+                <rect x="3" y="3" width="18" height="18" rx="1"/>
+                <path d="M3 9l4-4 4 4 4-4 4 4"/>
+                <circle cx="8" cy="15" r="2"/>
+              </svg>
+            </div>
+          </div>
+          <div class="about-image-accent">
+            <div class="placeholder-img"></div>
+          </div>
+        </div>
+
+        <div class="about-text">
+          <span class="section-label reveal">Quiénes somos</span>
+          <h2 class="section-title reveal reveal-delay-1">
+            Belleza que cuida,<br />
+            <em style="font-style:italic; color:var(--gold-dark);">arte que transforma</em>
+          </h2>
+          <p class="reveal reveal-delay-2">
+            Saluma Nails Spa es un espacio dedicado al cuidado, la belleza y el bienestar integral de la mujer moderna. Cada detalle ha sido diseñado para ofrecer una experiencia única, donde el servicio, la higiene y la estética se combinan para resaltar la mejor versión de cada clienta.
+          </p>
+          <p class="reveal reveal-delay-3">
+            Nuestro propósito va más allá de la estética: creemos que cuidarse es un acto de amor propio, y que cada mujer merece un momento de calma, atención y refinamiento.
+          </p>
+
+          <div class="about-pillars reveal reveal-delay-4">
+            <div class="pillar">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 3c-1 2-4 3.5-4 7a4 4 0 008 0c0-3.5-3-5-4-7z"/>
+                <path d="M12 14v7M9 19h6"/>
+              </svg>
+              <h4>Misión</h4>
+              <p>Brindar experiencias de belleza de alta calidad, con técnicas profesionales y un ambiente que inspire confianza.</p>
+            </div>
+            <div class="pillar">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+              <h4>Visión</h4>
+              <p>Ser referentes de excelencia en Chinchiná, reconocidas por innovación y atención verdaderamente personalizada.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICIOS ===================== -->
+  <section id="servicios">
+    <div class="container">
+      <div class="services-header">
+        <div>
+          <span class="section-label reveal">Nuestros servicios</span>
+          <h2 class="section-title reveal reveal-delay-1">Lo que hacemos<br /><em style="font-style:italic;">por ti</em></h2>
+        </div>
+        <a href="catalogo.html" class="btn-ghost reveal reveal-delay-2">
+          Ver catálogo completo
+          <svg width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M0 4h12M8 1l3 3-3 3" stroke="currentColor" stroke-width="1.2"/></svg>
+        </a>
+      </div>
+
+      <div class="services-grid">
+        <!-- 1 -->
+        <div class="service-card reveal">
+          <div class="service-number">01</div>
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M8 3C6 3 4 5 4 7c0 4 4 8 8 13 4-5 8-9 8-13 0-2-2-4-4-4-1.5 0-3 .8-4 2C11 4 9.5 3 8 3z"/>
+          </svg>
+          <h3>Uñas</h3>
+          <p>Acrílicas, gel, polygel, nail art, semipermanente y más. Diseños únicos creados con precisión artística para cada ocasión.</p>
+        </div>
+        <!-- 2 -->
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-number">02</div>
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <ellipse cx="12" cy="17" rx="6" ry="4"/>
+            <path d="M6 17c0-4 2-8 6-10 4 2 6 6 6 10"/>
+            <path d="M9 10c0-2 1.5-3 3-3s3 1 3 3"/>
+          </svg>
+          <h3>Pedicure Spa</h3>
+          <p>Una experiencia completa de relajación para tus pies. Exfoliación, hidratación profunda y esmaltado perfecto.</p>
+        </div>
+        <!-- 3 -->
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-number">03</div>
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 3a9 9 0 100 18A9 9 0 0012 3z"/>
+            <path d="M12 8c-2 1.5-3 3-3 5 0 2 1 3 3 4 2-1 3-2 3-4 0-2-1-3.5-3-5z"/>
+          </svg>
+          <h3>Masajes</h3>
+          <p>Sesiones de relajación y descontracturantes que restauran tu bienestar. Técnicas profesionales adaptadas a tu cuerpo.</p>
+        </div>
+        <!-- 4 -->
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-number">04</div>
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="12" cy="10" r="7"/>
+            <path d="M8 10c0-2.2 1.8-4 4-4"/>
+            <path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6"/>
+          </svg>
+          <h3>Limpiezas Faciales</h3>
+          <p>Protocolos personalizados según tu tipo de piel. Limpieza profunda, hidratación y luminosidad desde la primera sesión.</p>
+        </div>
+        <!-- 5 -->
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-number">05</div>
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M5 10c2-2 5-3 7-3s5 1 7 3"/>
+            <path d="M5 10c0 2 3 4 7 4s7-2 7-4"/>
+            <line x1="12" y1="14" x2="12" y2="20"/>
+          </svg>
+          <h3>Diseño de Cejas</h3>
+          <p>Perfilado, laminado, henna y diseño personalizado. Enmarcamos tu mirada de forma armoniosa con tu rostro.</p>
+        </div>
+        <!-- 6 -->
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-number">06</div>
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 3L3 8l9 5 9-5-9-5z"/>
+            <path d="M3 13l9 5 9-5"/>
+            <path d="M3 18l9 5 9-5"/>
+          </svg>
+          <h3>Micropigmentación</h3>
+          <p>Cejas y labios perfectos con técnica semipermanente de alta precisión. Resultados naturales y duraderos que te simplifican la vida.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STATS ===================== -->
+  <div class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Clientas satisfechas</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Especialidades</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Productos seguros</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <div class="stat-num">5★</div>
+          <div class="stat-label">Experiencia premium</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== EXPERIENCIA ===================== -->
+  <section id="experiencia">
+    <div class="container">
+      <div class="exp-grid">
+        <div class="exp-text">
+          <span class="section-label reveal">La experiencia Saluma</span>
+          <h2 class="section-title reveal reveal-delay-1">
+            Más que un servicio,<br />
+            <em style="font-style:italic; color:var(--gold-light);">un ritual</em>
+          </h2>
+          <p class="section-subtitle reveal reveal-delay-2">
+            Desde el momento en que cruzas la puerta, todo está pensado para que te sientas especial. Así es una visita a Saluma.
+          </p>
+
+          <div class="exp-steps">
+            <div class="exp-step reveal reveal-delay-1">
+              <div class="step-num">I</div>
+              <div class="step-body">
+                <h4>Bienvenida personalizada</h4>
+                <p>Te recibimos con atención individualizada. Conocemos tus preferencias y necesidades antes de comenzar.</p>
+              </div>
+            </div>
+            <div class="exp-step reveal reveal-delay-2">
+              <div class="step-num">II</div>
+              <div class="step-body">
+                <h4>Diagnóstico y diseño</h4>
+                <p>Analizamos tu estilo, forma de manos y piel para crear una propuesta que te siente perfecta.</p>
+              </div>
+            </div>
+            <div class="exp-step reveal reveal-delay-3">
+              <div class="step-num">III</div>
+              <div class="step-body">
+                <h4>El servicio</h4>
+                <p>Técnicas de alto nivel con productos de calidad en un ambiente de calma y elegancia.</p>
+              </div>
+            </div>
+            <div class="exp-step reveal reveal-delay-4">
+              <div class="step-num">IV</div>
+              <div class="step-body">
+                <h4>Finalización y recomendaciones</h4>
+                <p>Compartimos consejos de cuidado personalizados para mantener tus resultados por más tiempo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-visual reveal reveal-delay-2">
+          <div class="exp-img">
+            <div class="placeholder-img">
+              <!-- Imagen 1 -->
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            </div>
+          </div>
+          <div class="exp-img">
+            <div class="placeholder-img">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            </div>
+          </div>
+          <div class="exp-img">
+            <div class="placeholder-img">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BLOG ===================== -->
+  <section id="blog">
+    <div class="container">
+      <div class="blog-header">
+        <div>
+          <span class="section-label reveal">Blog de belleza</span>
+          <h2 class="section-title reveal reveal-delay-1">Consejos para<br /><em style="font-style:italic;">brillar siempre</em></h2>
+        </div>
+        <a href="#" class="btn-ghost reveal reveal-delay-2">
+          Ver todos los artículos
+          <svg width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M0 4h12M8 1l3 3-3 3" stroke="currentColor" stroke-width="1.2"/></svg>
+        </a>
+      </div>
+
+      <div class="blog-grid">
+        <!-- Artículo destacado -->
+        <article class="blog-card reveal">
+          <div class="blog-img-wrap">
+            <div class="placeholder-img">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--beige-dark)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            </div>
+          </div>
+          <div class="blog-meta">
+            <span class="blog-cat">Cuidado de uñas</span>
+            <div class="blog-sep"></div>
+            <span class="blog-date">Marzo 2025</span>
+          </div>
+          <h3 class="blog-card-title">Cómo cuidar tus uñas después de un tratamiento en gel</h3>
+          <p class="blog-card-excerpt">El gel es una de las opciones más populares y duraderas, pero requiere cuidados específicos para mantener la salud de tu uña natural. Aquí te contamos los pasos esenciales.</p>
+          <a href="#" class="blog-link">
+            Leer más
+            <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M0 4h10M6 1l3 3-3 3" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+        </article>
+
+        <!-- Artículo 2 -->
+        <article class="blog-card reveal reveal-delay-1">
+          <div class="blog-img-wrap">
+            <div class="placeholder-img">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--beige-dark)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            </div>
+          </div>
+          <div class="blog-meta">
+            <span class="blog-cat">Skincare</span>
+            <div class="blog-sep"></div>
+            <span class="blog-date">Febrero 2025</span>
+          </div>
+          <h3 class="blog-card-title">Rutina básica de limpieza facial en casa</h3>
+          <p class="blog-card-excerpt">Una piel sana empieza con una limpieza constante. Te enseñamos los pasos fundamentales para una rutina que realmente funcione.</p>
+          <a href="#" class="blog-link">
+            Leer más
+            <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M0 4h10M6 1l3 3-3 3" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+        </article>
+
+        <!-- Artículo 3 -->
+        <article class="blog-card reveal reveal-delay-2">
+          <div class="blog-img-wrap">
+            <div class="placeholder-img">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--beige-dark)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            </div>
+          </div>
+          <div class="blog-meta">
+            <span class="blog-cat">Cejas</span>
+            <div class="blog-sep"></div>
+            <span class="blog-date">Enero 2025</span>
+          </div>
+          <h3 class="blog-card-title">Errores comunes en el cuidado y diseño de cejas</h3>
+          <p class="blog-card-excerpt">Las cejas enmarcan tu rostro y pueden cambiar por completo tu expresión. Descubre qué evitar para siempre lucir impecable.</p>
+          <a href="#" class="blog-link">
+            Leer más
+            <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M0 4h10M6 1l3 3-3 3" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AGENDAMIENTO BOT ===================== -->
+  <section id="agendar">
+    <div class="container">
+      <div class="booking-grid">
+        <div class="booking-text">
+          <span class="section-label reveal">Agenda tu visita</span>
+          <h2 class="section-title reveal reveal-delay-1">Reserva tu<br /><em style="font-style:italic; color:var(--gold-dark);">momento especial</em></h2>
+          <p class="reveal reveal-delay-2">
+            Agendar con nosotras es simple y rápido. Nuestro asistente te guiará paso a paso para elegir el servicio, la fecha y el horario que mejor se ajuste a ti.
+          </p>
+          <p class="reveal reveal-delay-3">
+            Una vez confirmada tu cita, recibirás todos los detalles por WhatsApp.
+          </p>
+
+          <div style="margin-top: 2.5rem;" class="reveal reveal-delay-4">
+            <div style="display: flex; flex-direction: column; gap: 1.2rem;">
+              <div style="display: flex; gap: 1rem; align-items: center;">
+                <div style="width: 36px; height: 36px; border: 1px solid var(--gold-light); display: flex; align-items: center; justify-content: center; color: var(--gold); flex-shrink: 0;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                </div>
+                <span style="font-size: 0.92rem; font-weight: 300; color: var(--brown);">Carrera 9 #9-52, segundo piso, Chinchiná, Caldas</span>
+              </div>
+              <div style="display: flex; gap: 1rem; align-items: center;">
+                <div style="width: 36px; height: 36px; border: 1px solid var(--gold-light); display: flex; align-items: center; justify-content: center; color: var(--gold); flex-shrink: 0;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <span style="font-size: 0.92rem; font-weight: 300; color: var(--brown);">Lunes a Sábado, 9:00 am – 7:00 pm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHAT BOT -->
+        <div class="chat-widget reveal reveal-delay-2">
+          <div class="chat-header">
+            <div class="chat-avatar">S</div>
+            <div>
+              <div class="chat-agent-name">Saluma Asistente</div>
+              <div class="chat-agent-status">En línea ahora</div>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg bot">
+              <div class="msg-avatar">S</div>
+              <div class="msg-bubble">¡Hola, bienvenida a Saluma Nails Spa! 🌸 Soy tu asistente personal. ¿Cómo te llamas?</div>
+            </div>
+          </div>
+
+          <div class="chat-options" id="chatOptions"></div>
+
+          <div class="chat-input-row">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Escribe tu respuesta aquí..." />
+            <button class="chat-send" id="chatSendBtn">Enviar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACTO ===================== -->
+  <section id="contacto">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="section-label">Ubícanos</span>
+        <h2 class="section-title">Visítanos<br />con confianza</h2>
+
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <small>Dirección</small>
+              <p>Carrera 9 #9-52, segundo piso<br />Chinchiná, Caldas, Colombia</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <small>Horario</small>
+              <p>Lunes a Sábado<br />9:00 am – 7:00 pm</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.1-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.8.4 1.6.7 2.4a2 2 0 01-.5 2.1L8.1 9.4a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.4c.8.3 1.6.6 2.4.7a2 2 0 011.7 2z"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <small>WhatsApp</small>
+              <p>Agenda tu cita directo<br />por mensaje</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://wa.me/573000000000?text=Hola!%20Quiero%20agendar%20una%20cita%20en%20Saluma%20Nails%20Spa"
+           target="_blank" rel="noopener" class="wa-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.2-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.1-.3.2-.4.1-.1.1-.3 0-.4-.1-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.7 2.7 4.2 3.7 2.5 1 2.5.7 3 .6.5-.1 1.6-.6 1.8-1.3.2-.7.2-1.2.1-1.3l-.2-.1z"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 18.2a8.2 8.2 0 01-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>
+          Escribir por WhatsApp
+        </a>
+
+        <div class="contact-social">
+          <a href="https://www.instagram.com/salumanailsspasalon" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4a4 4 0 11-8 0 4 4 0 018 0z"/><circle cx="16.5" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.facebook.com/luisa.fernanda.zapata.cano.2025" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3V2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.123456789!2d-75.6077!3d5.0236!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMDEnMjUuMCJOIDc1wrAzNicyNy43Ilc!5e0!3m2!1ses!2sco!4v1700000000000!5m2!1ses!2sco"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Saluma Nails Spa en el mapa"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            Saluma
+            <em>Nails Spa</em>
+          </div>
+          <p class="footer-tagline">
+            Un espacio donde tu belleza se convierte en arte. Porque cuidarse es el mayor acto de amor propio.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h5>Servicios</h5>
+          <ul>
+            <li><a href="catalogo.html">Uñas</a></li>
+            <li><a href="catalogo.html">Pedicure Spa</a></li>
+            <li><a href="catalogo.html">Masajes</a></li>
+            <li><a href="catalogo.html">Limpiezas Faciales</a></li>
+            <li><a href="catalogo.html">Cejas</a></li>
+            <li><a href="catalogo.html">Micropigmentación</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Navegación</h5>
+          <ul>
+            <li><a href="#nosotros">Quiénes somos</a></li>
+            <li><a href="#experiencia">Experiencia</a></li>
+            <li><a href="#blog">Blog de belleza</a></li>
+            <li><a href="#agendar">Agendar cita</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; 2025 Saluma Nails Spa. Todos los derechos reservados. — Chinchiná, Caldas.
+        </p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/salumanailsspasalon" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/luisa.fernanda.zapata.cano.2025" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://wa.me/573000000000" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== FAB WhatsApp ===================== -->
+  <a href="https://wa.me/573000000000?text=Hola!%20Quiero%20agendar%20una%20cita%20en%20Saluma%20Nails%20Spa"
+     target="_blank" rel="noopener"
+     class="fab-wa" aria-label="Chatear por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.2-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.1-.3.2-.4.1-.1.1-.3 0-.4-.1-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.7 2.7 4.2 3.7 2.5 1 2.5.7 3 .6.5-.1 1.6-.6 1.8-1.3.2-.7.2-1.2.1-1.3l-.2-.1z"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 18.2a8.2 8.2 0 01-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>
+  </a>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    /* ---- Custom Cursor ---- */
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+    });
+
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.12;
+      ringY += (mouseY - ringY) * 0.12;
+      cursorRing.style.left = ringX + 'px';
+      cursorRing.style.top = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button, .service-card, .blog-card').forEach(el => {
+      el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); cursorRing.classList.add('hover'); });
+      el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); cursorRing.classList.remove('hover'); });
+    });
+
+    /* ---- Navbar scroll ---- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ---- Mobile menu ---- */
+    const navToggle = document.getElementById('navToggle');
+    const navMobile = document.getElementById('navMobile');
+    const navClose = document.getElementById('navClose');
+
+    navToggle.addEventListener('click', () => navMobile.classList.add('open'));
+    navClose.addEventListener('click', () => navMobile.classList.remove('open'));
+    navMobile.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => navMobile.classList.remove('open'));
+    });
+
+    /* ---- Scroll reveal ---- */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* ---- CHAT BOT ---- */
+    const chatMessages = document.getElementById('chatMessages');
+    const chatOptions = document.getElementById('chatOptions');
+    const chatInput = document.getElementById('chatInput');
+    const chatSendBtn = document.getElementById('chatSendBtn');
+
+    const WHATSAPP_NUMBER = '573000000000'; // ← Cambiar por número real
+
+    const botFlow = {
+      step: 0,
+      data: { nombre: '', servicio: '', fecha: '', hora: '' },
+      steps: [
+        {
+          ask: null,
+          options: []
+        },
+        {
+          ask: (d) => `Encantada, ${d.nombre}! 💛 ¿Qué servicio te interesa hoy?`,
+          options: ['Uñas (gel/acrílico)', 'Pedicure Spa', 'Masajes', 'Limpieza Facial', 'Diseño de Cejas', 'Micropigmentación']
+        },
+        {
+          ask: (d) => `Excelente elección ✨ ¿Para qué fecha te gustaría agendar?`,
+          options: ['Hoy', 'Mañana', 'Esta semana', 'Próxima semana', 'Elegir fecha']
+        },
+        {
+          ask: (d) => `Perfecto. ¿A qué hora prefieres?`,
+          options: ['9:00 am', '10:00 am', '11:00 am', '2:00 pm', '3:00 pm', '4:00 pm', '5:00 pm']
+        },
+        {
+          ask: (d) => `¡Listo, ${d.nombre}! 🌸 Resumen de tu cita:\n\n📌 Servicio: ${d.servicio}\n📅 Fecha: ${d.fecha}\n⏰ Hora: ${d.hora}\n\n¿Confirmas tu reserva?`,
+          options: ['✅ Confirmar por WhatsApp', '✏️ Modificar']
+        }
+      ]
+    };
+
+    function addMsg(text, type = 'bot') {
+      const div = document.createElement('div');
+      div.className = `msg ${type}`;
+      const avatar = document.createElement('div');
+      avatar.className = 'msg-avatar';
+      avatar.textContent = type === 'bot' ? 'S' : '✦';
+      const bubble = document.createElement('div');
+      bubble.className = 'msg-bubble';
+      bubble.style.whiteSpace = 'pre-line';
+      bubble.textContent = text;
+      div.appendChild(avatar);
+      div.appendChild(bubble);
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function showTyping() {
+      const div = document.createElement('div');
+      div.className = 'msg bot';
+      div.id = 'typingIndicator';
+      const avatar = document.createElement('div');
+      avatar.className = 'msg-avatar';
+      avatar.textContent = 'S';
+      const typing = document.createElement('div');
+      typing.className = 'typing';
+      typing.innerHTML = '<span></span><span></span><span></span>';
+      div.appendChild(avatar);
+      div.appendChild(typing);
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function removeTyping() {
+      const t = document.getElementById('typingIndicator');
+      if (t) t.remove();
+    }
+
+    function setOptions(opts) {
+      chatOptions.innerHTML = '';
+      opts.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'chat-option-btn';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => handleUserInput(opt));
+        chatOptions.appendChild(btn);
+      });
+    }
+
+    function nextBotStep() {
+      const step = botFlow.steps[botFlow.step];
+      if (!step || !step.ask) return;
+      showTyping();
+      setTimeout(() => {
+        removeTyping();
+        const text = step.ask(botFlow.data);
+        addMsg(text);
+        setOptions(step.options);
+      }, 900);
+    }
+
+    function handleUserInput(value) {
+      chatOptions.innerHTML = '';
+      addMsg(value, 'user');
+
+      const s = botFlow.step;
+
+      if (s === 0) {
+        botFlow.data.nombre = value;
+      } else if (s === 1) {
+        botFlow.data.servicio = value;
+      } else if (s === 2) {
+        botFlow.data.fecha = value;
+      } else if (s === 3) {
+        botFlow.data.hora = value;
+      } else if (s === 4) {
+        if (value.includes('Confirmar')) {
+          // Redirect to WhatsApp
+          const { nombre, servicio, fecha, hora } = botFlow.data;
+          const msg = encodeURIComponent(`Hola Saluma! Soy ${nombre} y quiero confirmar mi cita:\n📌 Servicio: ${servicio}\n📅 Fecha: ${fecha}\n⏰ Hora: ${hora}`);
+          showTyping();
+          setTimeout(() => {
+            removeTyping();
+            addMsg('¡Perfecto! Te redirigimos a WhatsApp para confirmar. ¡Nos vemos pronto! 🌸✨');
+            setTimeout(() => {
+              window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+            }, 1200);
+          }, 800);
+          return;
+        } else {
+          // Reset
+          botFlow.step = 0;
+          botFlow.data = { nombre: '', servicio: '', fecha: '', hora: '' };
+          showTyping();
+          setTimeout(() => {
+            removeTyping();
+            addMsg('Sin problema, empecemos de nuevo. ¿Cómo te llamas?');
+          }, 700);
+          return;
+        }
+      }
+
+      botFlow.step++;
+      nextBotStep();
+    }
+
+    function sendChatInput() {
+      const val = chatInput.value.trim();
+      if (!val) return;
+      chatInput.value = '';
+      handleUserInput(val);
+    }
+
+    chatSendBtn.addEventListener('click', sendChatInput);
+    chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendChatInput(); });
+  </script>
+</body>
+</html>

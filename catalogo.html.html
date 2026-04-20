@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Servicios — Saluma Nails Spa</title>
+  <meta name="description" content="Explora todos los servicios de Saluma Nails Spa. Uñas, pedicure, masajes, faciales, cejas y micropigmentación en Chinchiná, Caldas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================
+       VARIABLES & RESET
+    ============================================= */
+    :root {
+      --white: #FDFBF8;
+      --nude: #E8D5C4;
+      --beige: #F2E8DC;
+      --beige-dark: #D9C4AE;
+      --gold: #C9A96E;
+      --gold-light: #E2C99A;
+      --gold-dark: #9E7A45;
+      --rose: #E8C5C0;
+      --rose-deep: #C4948A;
+      --brown: #6B4F3A;
+      --dark: #1A1410;
+      --charcoal: #2C2219;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Jost', sans-serif;
+      --transition: all 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--white);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor { width: 10px; height: 10px; background: var(--gold); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease; mix-blend-mode: multiply; }
+    .cursor-ring { width: 36px; height: 36px; border: 1px solid var(--gold); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: transform 0.18s ease; opacity: 0.5; }
+    .cursor.hover { width: 16px; height: 16px; }
+    .cursor-ring.hover { width: 52px; height: 52px; opacity: 0.25; }
+    img, video { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: none; border: none; background: none; font-family: var(--font-sans); }
+    ul { list-style: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(253, 251, 248, 0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--beige-dark);
+      padding: 1.1rem 0;
+    }
+    .navbar-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400; letter-spacing: 0.06em; color: var(--charcoal); }
+    .nav-logo em { font-style: italic; color: var(--gold); font-size: 0.75em; display: block; letter-spacing: 0.18em; font-family: var(--font-sans); font-weight: 300; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brown); transition: var(--transition); }
+    .nav-links a:hover { color: var(--gold-dark); }
+    .nav-cta { padding: 0.6rem 1.4rem !important; background: var(--gold); color: var(--white) !important; }
+    .nav-cta:hover { background: var(--gold-dark); color: var(--white) !important; }
+    .nav-back { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brown); transition: var(--transition); }
+    .nav-back:hover { color: var(--gold-dark); }
+    .nav-back svg { transition: var(--transition); }
+    .nav-back:hover svg { transform: translateX(-3px); }
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
+    .nav-toggle span { display: block; width: 24px; height: 1px; background: var(--charcoal); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+      button { cursor: pointer; }
+    }
+
+    /* =============================================
+       PAGE HEADER
+    ============================================= */
+    .page-header {
+      background: var(--charcoal);
+      padding: 5rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(201,169,110,0.1) 0%, transparent 65%);
+    }
+    .page-header-inner { position: relative; z-index: 1; }
+    .page-header .breadcrumb {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.72rem; font-weight: 400;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(201,169,110,0.6);
+      margin-bottom: 1.5rem;
+    }
+    .page-header .breadcrumb a { color: rgba(201,169,110,0.6); transition: var(--transition); }
+    .page-header .breadcrumb a:hover { color: var(--gold-light); }
+    .page-header .breadcrumb span { color: var(--gold-light); }
+    .page-header h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .page-header h1 em { font-style: italic; color: var(--gold-light); }
+    .page-header p {
+      font-size: 1rem; font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      max-width: 480px; line-height: 1.75;
+    }
+
+    /* =============================================
+       FILTER TABS
+    ============================================= */
+    .filter-bar {
+      padding: 2.5rem 0 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--beige-dark);
+    }
+    .filter-bar-inner {
+      display: flex; align-items: center;
+      gap: 0; overflow-x: auto;
+      padding-bottom: 0;
+    }
+    .filter-bar-inner::-webkit-scrollbar { height: 2px; }
+    .filter-bar-inner::-webkit-scrollbar-thumb { background: var(--gold-light); }
+
+    .filter-btn {
+      padding: 0.85rem 1.6rem;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brown);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: var(--transition);
+      background: none; border-left: none; border-right: none; border-top: none;
+      cursor: none;
+    }
+    .filter-btn:hover { color: var(--gold-dark); }
+    .filter-btn.active {
+      color: var(--gold-dark);
+      border-bottom-color: var(--gold);
+    }
+
+    /* =============================================
+       CATALOG GRID
+    ============================================= */
+    .catalog-section {
+      padding: 5rem 0;
+    }
+    .cat-section-header {
+      display: flex; align-items: center; gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .cat-section-label {
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .cat-section-line {
+      flex: 1; height: 1px;
+      background: var(--beige-dark);
+    }
+    .cat-section-title {
+      font-family: var(--font-serif);
+      font-size: 2rem; font-weight: 300;
+      color: var(--charcoal);
+      margin-bottom: 2.5rem;
+    }
+    .cat-section-title em { font-style: italic; color: var(--gold-dark); }
+
+    .services-catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 1024px) {
+      .services-catalog-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .services-catalog-grid { grid-template-columns: 1fr; }
+      .container { padding: 0 1.2rem; }
+    }
+
+    /* =============================================
+       SERVICE CARD
+    ============================================= */
+    .svc-card {
+      background: var(--white);
+      border: 1px solid var(--beige-dark);
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: none;
+      display: flex; flex-direction: column;
+    }
+    .svc-card:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 8px 40px rgba(107,79,58,0.1);
+      transform: translateY(-3px);
+    }
+    .svc-card:hover .svc-img-placeholder { background-position: center 48%; }
+    .svc-card:hover .svc-book-btn { background: var(--gold-dark); }
+
+    .svc-img-wrap {
+      aspect-ratio: 4/3;
+      background: var(--beige);
+      overflow: hidden;
+      position: relative;
+    }
+    .svc-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.6rem;
+      transition: var(--transition);
+    }
+    /* Unique gradient per category */
+    .svc-img-placeholder.cat-nails {
+      background: linear-gradient(135deg, #F5E6D8 0%, #E8C5C0 60%, #D9A8A0 100%);
+    }
+    .svc-img-placeholder.cat-pedicure {
+      background: linear-gradient(135deg, #EDE0D4 0%, #D5C0B2 60%, #C4A898 100%);
+    }
+    .svc-img-placeholder.cat-masajes {
+      background: linear-gradient(135deg, #E8DDD2 0%, #C5B5A5 60%, #B5A090 100%);
+    }
+    .svc-img-placeholder.cat-facial {
+      background: linear-gradient(135deg, #F0E8DF 0%, #E2CEC2 60%, #CDB8A8 100%);
+    }
+    .svc-img-placeholder.cat-cejas {
+      background: linear-gradient(135deg, #EDE0D8 0%, #D4BFB0 60%, #C2A892 100%);
+    }
+    .svc-img-placeholder.cat-micro {
+      background: linear-gradient(135deg, #F2E6DC 0%, #DEC4B8 60%, #C9A898 100%);
+    }
+    .svc-img-placeholder svg { opacity: 0.35; }
+    .svc-img-placeholder span {
+      font-size: 0.68rem; font-weight: 400;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(107,79,58,0.5);
+    }
+
+    .svc-badge {
+      position: absolute; top: 1rem; right: 1rem;
+      padding: 0.3rem 0.75rem;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+    }
+
+    .svc-body {
+      padding: 1.6rem;
+      display: flex; flex-direction: column;
+      flex: 1;
+    }
+    .svc-cat-tag {
+      font-size: 0.66rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .svc-name {
+      font-family: var(--font-serif);
+      font-size: 1.3rem; font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
+    }
+    .svc-desc {
+      font-size: 0.85rem; font-weight: 300;
+      color: var(--brown); line-height: 1.7;
+      flex: 1;
+      margin-bottom: 1.3rem;
+    }
+    .svc-footer {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--beige);
+    }
+    .svc-price {
+      display: flex; flex-direction: column;
+    }
+    .svc-price-label {
+      font-size: 0.65rem; font-weight: 400;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--beige-dark);
+    }
+    .svc-price-val {
+      font-family: var(--font-serif);
+      font-size: 1.45rem; font-weight: 400;
+      color: var(--charcoal);
+      line-height: 1.1;
+    }
+    .svc-price-note {
+      font-size: 0.72rem; color: var(--beige-dark); font-weight: 300;
+    }
+    .svc-book-btn {
+      padding: 0.7rem 1.3rem;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.76rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: var(--transition);
+      cursor: none;
+    }
+    .svc-book-btn:hover { background: var(--gold-dark); }
+
+    /* =============================================
+       FEATURED / PROMO BANNER
+    ============================================= */
+    .promo-banner {
+      margin: 0 0 5rem;
+      background: var(--charcoal);
+      padding: 3.5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .promo-banner::before {
+      content: '';
+      position: absolute; right: -80px; top: -80px;
+      width: 280px; height: 280px;
+      border: 1px solid rgba(201,169,110,0.2);
+      border-radius: 50%;
+    }
+    .promo-banner::after {
+      content: '';
+      position: absolute; right: -40px; top: -40px;
+      width: 180px; height: 180px;
+      border: 1px solid rgba(201,169,110,0.1);
+      border-radius: 50%;
+    }
+    .promo-label {
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold-light);
+      display: block; margin-bottom: 0.8rem;
+    }
+    .promo-title {
+      font-family: var(--font-serif);
+      font-size: 2rem; font-weight: 300;
+      color: var(--white); line-height: 1.15;
+    }
+    .promo-title em { font-style: italic; color: var(--gold-light); }
+    .promo-desc {
+      font-size: 0.9rem; font-weight: 300;
+      color: rgba(255,255,255,0.5); line-height: 1.7;
+      margin-top: 0.8rem;
+    }
+    .promo-action {
+      display: flex; flex-direction: column;
+      align-items: flex-start; gap: 1rem;
+      position: relative; z-index: 1;
+    }
+    .promo-price-tag {
+      font-family: var(--font-serif);
+      font-size: 3rem; font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .promo-price-tag small {
+      font-size: 1.1rem; color: rgba(201,169,110,0.6);
+      font-family: var(--font-sans); font-weight: 300;
+      letter-spacing: 0.08em;
+    }
+    .promo-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.85rem 2rem;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      transition: var(--transition);
+    }
+    .promo-btn:hover { background: var(--gold-dark); }
+
+    @media (max-width: 768px) {
+      .promo-banner { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+    }
+
+    /* =============================================
+       CATEGORY SEPARATOR
+    ============================================= */
+    .cat-sep {
+      padding: 2rem 0;
+      border-top: 1px solid var(--beige-dark);
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: var(--dark);
+      padding: 3rem 0 1.5rem;
+      margin-top: 4rem;
+    }
+    .footer-inner {
+      display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: var(--font-serif);
+      font-size: 1.4rem; font-weight: 300;
+      color: var(--white); letter-spacing: 0.04em;
+    }
+    .footer-logo em { font-style: italic; color: var(--gold); font-size: 0.7em; display: block; font-family: var(--font-sans); letter-spacing: 0.18em; }
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.78rem; font-weight: 300; color: rgba(255,255,255,0.35); letter-spacing: 0.1em; transition: var(--transition); }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-copy { font-size: 0.75rem; font-weight: 300; color: rgba(255,255,255,0.2); width: 100%; text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 1.5rem; }
+
+    /* =============================================
+       ANIMATIONS
+    ============================================= */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* FAB WA */
+    .fab-wa { position: fixed; bottom: 2.5rem; right: 2.5rem; width: 56px; height: 56px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 4px 20px rgba(37,211,102,0.4); z-index: 500; transition: var(--transition); cursor: none; }
+    .fab-wa:hover { transform: scale(1.1); }
+    .fab-wa svg { width: 26px; height: 26px; }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="nav-logo">
+        Saluma
+        <em>Nails Spa</em>
+      </a>
+      <ul class="nav-links">
+        <li>
+          <a href="index.html" class="nav-back">
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M14 5H2M6 1L2 5l4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+            Volver al inicio
+          </a>
+        </li>
+        <li><a href="index.html#nosotros">Nosotros</a></li>
+        <li><a href="index.html#blog">Blog</a></li>
+        <li><a href="index.html#agendar" class="nav-cta">Agendar cita</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== PAGE HEADER ===================== -->
+  <header class="page-header">
+    <div class="container page-header-inner">
+      <div class="breadcrumb">
+        <a href="index.html">Inicio</a>
+        <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+        <span>Catálogo de servicios</span>
+      </div>
+      <h1>Nuestros <em>servicios</em></h1>
+      <p>Cada tratamiento diseñado para resaltar tu mejor versión. Descubre nuestra oferta completa de belleza y bienestar.</p>
+    </div>
+  </header>
+
+  <!-- ===================== FILTER BAR ===================== -->
+  <div class="filter-bar">
+    <div class="container">
+      <div class="filter-bar-inner">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="nails">Uñas</button>
+        <button class="filter-btn" data-filter="pedicure">Pedicure</button>
+        <button class="filter-btn" data-filter="masajes">Masajes</button>
+        <button class="filter-btn" data-filter="facial">Faciales</button>
+        <button class="filter-btn" data-filter="cejas">Cejas</button>
+        <button class="filter-btn" data-filter="micro">Micropigmentación</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CATALOG ===================== -->
+  <main class="catalog-section">
+    <div class="container">
+
+      <!-- PROMO BANNER -->
+      <div class="promo-banner reveal" id="promoBanner">
+        <div>
+          <span class="promo-label">Paquete especial</span>
+          <h2 class="promo-title">Día de spa<br />completo <em>para ti</em></h2>
+          <p class="promo-desc">
+            Combina uñas + pedicure + masaje y disfruta de una experiencia de bienestar integral a un precio especial.
+          </p>
+        </div>
+        <div class="promo-action">
+          <div class="promo-price-tag">
+            Precio especial
+            <small style="display:block; font-size:0.6em; margin-top:0.2rem;">Consultar disponibilidad</small>
+          </div>
+          <a href="index.html#agendar" class="promo-btn">
+            Quiero este paquete
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- UÑAS -->
+      <div class="cat-sep" data-section="nails">
+        <div class="cat-section-header">
+          <span class="cat-section-label">01</span>
+          <div class="cat-section-line"></div>
+        </div>
+        <h2 class="cat-section-title">Uñas — <em>Arte en tus manos</em></h2>
+        <div class="services-catalog-grid" id="grid-nails">
+
+          <div class="svc-card reveal" data-cat="nails">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-nails">
+                <!-- Reemplazar con: <img src="servicios/unas-acrilico.jpg" alt="Uñas acrílicas" /> -->
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><path d="M8 3C6 3 4 5 4 7c0 4 4 8 8 13 4-5 8-9 8-13 0-2-2-4-4-4-1.5 0-3 .8-4 2C11 4 9.5 3 8 3z"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Uñas</div>
+              <h3 class="svc-name">Uñas Acrílicas</h3>
+              <p class="svc-desc">Extensiones de uña en acrílico de alta resistencia. Perfectas para añadir longitud y forma. Incluye base y color a elección.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">Precio según diseño</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-card reveal reveal-delay-1" data-cat="nails">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-nails">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><path d="M8 3C6 3 4 5 4 7c0 4 4 8 8 13 4-5 8-9 8-13 0-2-2-4-4-4-1.5 0-3 .8-4 2C11 4 9.5 3 8 3z"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+              <span class="svc-badge">Popular</span>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Uñas</div>
+              <h3 class="svc-name">Uñas en Gel</h3>
+              <p class="svc-desc">Gel UV de larga duración para uñas perfectas por semanas. Acabado natural y brillante. Sin daño a la uña natural.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">Con o sin diseño</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-card reveal reveal-delay-2" data-cat="nails">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-nails">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><path d="M8 3C6 3 4 5 4 7c0 4 4 8 8 13 4-5 8-9 8-13 0-2-2-4-4-4-1.5 0-3 .8-4 2C11 4 9.5 3 8 3z"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Uñas</div>
+              <h3 class="svc-name">Polygel</h3>
+              <p class="svc-desc">Lo mejor del acrílico y el gel en uno solo. Más ligero, flexible y natural. Ideal para uñas con overlay o extensión.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">Precio según longitud</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-card reveal reveal-delay-1" data-cat="nails">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-nails">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><path d="M8 3C6 3 4 5 4 7c0 4 4 8 8 13 4-5 8-9 8-13 0-2-2-4-4-4-1.5 0-3 .8-4 2C11 4 9.5 3 8 3z"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+              <span class="svc-badge">Arte</span>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Uñas</div>
+              <h3 class="svc-name">Nail Art & Diseños</h3>
+              <p class="svc-desc">Diseños exclusivos creados a mano: florales, geométricos, degradados, piedrería y tendencias de temporada.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">Precio según diseño</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-card reveal reveal-delay-2" data-cat="nails">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-nails">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><path d="M8 3C6 3 4 5 4 7c0 4 4 8 8 13 4-5 8-9 8-13 0-2-2-4-4-4-1.5 0-3 .8-4 2C11 4 9.5 3 8 3z"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Uñas</div>
+              <h3 class="svc-name">Semipermanente</h3>
+              <p class="svc-desc">Esmaltado semipermanente de larga duración sin necesidad de extensión. Ideal para uñas naturales que quieren durar más.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">Manos o pies</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PEDICURE -->
+      <div class="cat-sep" data-section="pedicure">
+        <div class="cat-section-header">
+          <span class="cat-section-label">02</span>
+          <div class="cat-section-line"></div>
+        </div>
+        <h2 class="cat-section-title">Pedicure — <em>Ritual para tus pies</em></h2>
+        <div class="services-catalog-grid">
+
+          <div class="svc-card reveal" data-cat="pedicure">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-pedicure">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><ellipse cx="12" cy="17" rx="6" ry="4"/><path d="M6 17c0-4 2-8 6-10 4 2 6 6 6 10"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+              <span class="svc-badge">Premium</span>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Pedicure</div>
+              <h3 class="svc-name">Pedicure Spa Completo</h3>
+              <p class="svc-desc">Baño relajante, exfoliación, hidratación profunda con mascarilla, masaje y esmaltado. La experiencia más completa para tus pies.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">Incluye masaje</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-card reveal reveal-delay-1" data-cat="pedicure">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-pedicure">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><ellipse cx="12" cy="17" rx="6" ry="4"/><path d="M6 17c0-4 2-8 6-10 4 2 6 6 6 10"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Pedicure</div>
+              <h3 class="svc-name">Pedicure Básico</h3>
+              <p class="svc-desc">Corte, limado, empuje de cutículas y esmaltado tradicional. Cuidado esencial para pies impecables en menos tiempo.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">Con color incluido</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-card reveal reveal-delay-2" data-cat="pedicure">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-pedicure">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><ellipse cx="12" cy="17" rx="6" ry="4"/><path d="M6 17c0-4 2-8 6-10 4 2 6 6 6 10"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Pedicure</div>
+              <h3 class="svc-name">Pedicure con Gel</h3>
+              <p class="svc-desc">Todo el ritual del pedicure spa con esmaltado semipermanente en gel. Duración extendida para un resultado perfecto por más tiempo.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">Gel de larga duración</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- MASAJES -->
+      <div class="cat-sep" data-section="masajes">
+        <div class="cat-section-header">
+          <span class="cat-section-label">03</span>
+          <div class="cat-section-line"></div>
+        </div>
+        <h2 class="cat-section-title">Masajes — <em>Bienestar profundo</em></h2>
+        <div class="services-catalog-grid">
+
+          <div class="svc-card reveal" data-cat="masajes">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-masajes">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><path d="M12 3a9 9 0 100 18A9 9 0 0012 3z"/><path d="M12 8c-2 1.5-3 3-3 5 0 2 1 3 3 4 2-1 3-2 3-4 0-2-1-3.5-3-5z"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+              <span class="svc-badge">Más pedido</span>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Masajes</div>
+              <h3 class="svc-name">Masaje Relajante</h3>
+              <p class="svc-desc">Técnica sueca con movimientos lentos y profundos para liberar tensión muscular y restaurar la calma. Aceites aromáticos incluidos.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">60 min aprox.</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-card reveal reveal-delay-1" data-cat="masajes">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-masajes">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><path d="M12 3a9 9 0 100 18A9 9 0 0012 3z"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Masajes</div>
+              <h3 class="svc-name">Masaje Descontracturante</h3>
+              <p class="svc-desc">Trabaja sobre nudos y tensiones profundas en espalda, cuello y hombros. Ideal para quienes pasan muchas horas sentadas.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">45-60 min</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-card reveal reveal-delay-2" data-cat="masajes">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-masajes">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><path d="M12 3a9 9 0 100 18A9 9 0 0012 3z"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Masajes</div>
+              <h3 class="svc-name">Masaje de Pies</h3>
+              <p class="svc-desc">Reflexología y masaje profundo para pies. Estimula puntos de energía y alivia la fatiga de todo el cuerpo desde los pies.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">30 min</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FACIALES -->
+      <div class="cat-sep" data-section="facial">
+        <div class="cat-section-header">
+          <span class="cat-section-label">04</span>
+          <div class="cat-section-line"></div>
+        </div>
+        <h2 class="cat-section-title">Faciales — <em>Tu piel, luminosa</em></h2>
+        <div class="services-catalog-grid">
+
+          <div class="svc-card reveal" data-cat="facial">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-facial">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><circle cx="12" cy="10" r="7"/><path d="M8 10c0-2.2 1.8-4 4-4"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+              <span class="svc-badge">Recomendado</span>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Facial</div>
+              <h3 class="svc-name">Limpieza Facial Profunda</h3>
+              <p class="svc-desc">Protocolo completo: desmaquillaje, vapor, extracción, mascarilla y tonificación. Piel limpia, uniforme y radiante desde la primera sesión.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">60-75 min</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-card reveal reveal-delay-1" data-cat="facial">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-facial">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><circle cx="12" cy="10" r="7"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Facial</div>
+              <h3 class="svc-name">Hidratación Facial</h3>
+              <p class="svc-desc">Tratamiento enfocado en restaurar la barrera hídrica de la piel. Productos activos de última generación para piel seca o sensible.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">45 min</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-card reveal reveal-delay-2" data-cat="facial">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-facial">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><circle cx="12" cy="10" r="7"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Facial</div>
+              <h3 class="svc-name">Facial Antiacné</h3>
+              <p class="svc-desc">Tratamiento específico para piel grasa y con imperfecciones. Limpieza profunda con productos reguladores del sebo y calmantes.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">Según diagnóstico</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CEJAS -->
+      <div class="cat-sep" data-section="cejas">
+        <div class="cat-section-header">
+          <span class="cat-section-label">05</span>
+          <div class="cat-section-line"></div>
+        </div>
+        <h2 class="cat-section-title">Cejas — <em>La mirada que define</em></h2>
+        <div class="services-catalog-grid">
+
+          <div class="svc-card reveal" data-cat="cejas">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-cejas">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><path d="M5 10c2-2 5-3 7-3s5 1 7 3"/><path d="M5 10c0 2 3 4 7 4s7-2 7-4"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+              <span class="svc-badge">Esencial</span>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Cejas</div>
+              <h3 class="svc-name">Diseño y Perfilado</h3>
+              <p class="svc-desc">Análisis de tu rostro para definir la forma ideal. Depilación con hilo o cera y diseño personalizado para enmarcar tu mirada.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-card reveal reveal-delay-1" data-cat="cejas">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-cejas">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><path d="M5 10c2-2 5-3 7-3s5 1 7 3"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Cejas</div>
+              <h3 class="svc-name">Laminado de Cejas</h3>
+              <p class="svc-desc">Técnica que fija el vello hacia arriba para un efecto peinado, natural y voluminoso. Resultado que dura entre 6 y 8 semanas.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">Incluye perfilado</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-card reveal reveal-delay-2" data-cat="cejas">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-cejas">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><path d="M5 10c2-2 5-3 7-3s5 1 7 3"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Cejas</div>
+              <h3 class="svc-name">Henna de Cejas</h3>
+              <p class="svc-desc">Coloración natural con henna que pigmenta piel y vello. Da volumen, definición y aspecto de cejas llenas sin necesidad de maquillaje.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">Hasta 3 semanas</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- MICROPIGMENTACIÓN -->
+      <div class="cat-sep" data-section="micro">
+        <div class="cat-section-header">
+          <span class="cat-section-label">06</span>
+          <div class="cat-section-line"></div>
+        </div>
+        <h2 class="cat-section-title">Micropigmentación — <em>Resultados que duran</em></h2>
+        <div class="services-catalog-grid">
+
+          <div class="svc-card reveal" data-cat="micro">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-micro">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><path d="M12 3L3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+              <span class="svc-badge">Exclusivo</span>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Micropigmentación</div>
+              <h3 class="svc-name">Microblading de Cejas</h3>
+              <p class="svc-desc">Técnica manual de micropigmentación que crea trazos idénticos al cabello natural. Cejas perfectas sin maquillaje por 1 a 2 años.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">Incluye retoque</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-card reveal reveal-delay-1" data-cat="micro">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-micro">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><path d="M12 3L3 8l9 5 9-5-9-5z"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Micropigmentación</div>
+              <h3 class="svc-name">Micropigmentación Ombre</h3>
+              <p class="svc-desc">Efecto de sombra que da volumen y densidad a las cejas. Resultado sofisticado, de apariencia maquillada y natural a la vez.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">Incluye retoque</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-card reveal reveal-delay-2" data-cat="micro">
+            <div class="svc-img-wrap">
+              <div class="svc-img-placeholder cat-micro">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.3"><path d="M12 3L3 8l9 5 9-5-9-5z"/></svg>
+                <span>Foto del servicio</span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <div class="svc-cat-tag">Micropigmentación</div>
+              <h3 class="svc-name">Micropigmentación de Labios</h3>
+              <p class="svc-desc">Perfilado y/o relleno de labios semipermanente que resalta el contorno y aporta color. Apariencia de labios perfectos sin esfuerzo diario.</p>
+              <div class="svc-footer">
+                <div class="svc-price">
+                  <span class="svc-price-label">Desde</span>
+                  <span class="svc-price-val">$ Consultar</span>
+                  <span class="svc-price-note">Consulta previa incluida</span>
+                </div>
+                <a href="index.html#agendar" class="svc-book-btn">Agendar</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          Saluma
+          <em>Nails Spa</em>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Inicio</a>
+          <a href="index.html#nosotros">Nosotros</a>
+          <a href="index.html#blog">Blog</a>
+          <a href="index.html#agendar">Agendar</a>
+          <a href="index.html#contacto">Contacto</a>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 2025 Saluma Nails Spa — Chinchiná, Caldas. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- FAB WhatsApp -->
+  <a href="https://wa.me/573000000000?text=Hola!%20Quiero%20agendar%20una%20cita%20en%20Saluma%20Nails%20Spa"
+     target="_blank" rel="noopener" class="fab-wa" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.2-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.1-.3.2-.4.1-.1.1-.3 0-.4-.1-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.7 2.7 4.2 3.7 2.5 1 2.5.7 3 .6.5-.1 1.6-.6 1.8-1.3.2-.7.2-1.2.1-1.3l-.2-.1z"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 18.2a8.2 8.2 0 01-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>
+  </a>
+
+  <script>
+    /* ---- Custom Cursor ---- */
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      cursor.style.left = mouseX + 'px'; cursor.style.top = mouseY + 'px';
+    });
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.12; ringY += (mouseY - ringY) * 0.12;
+      cursorRing.style.left = ringX + 'px'; cursorRing.style.top = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+    document.querySelectorAll('a, button, .svc-card').forEach(el => {
+      el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); cursorRing.classList.add('hover'); });
+      el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); cursorRing.classList.remove('hover'); });
+    });
+
+    /* ---- Filter buttons ---- */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const svcCards = document.querySelectorAll('.svc-card');
+    const catSeps = document.querySelectorAll('[data-section]');
+    const promoBanner = document.getElementById('promoBanner');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        if (filter === 'all') {
+          svcCards.forEach(card => card.style.display = '');
+          catSeps.forEach(sec => sec.style.display = '');
+          promoBanner.style.display = '';
+        } else {
+          promoBanner.style.display = 'none';
+          catSeps.forEach(sec => {
+            sec.style.display = sec.dataset.section === filter ? '' : 'none';
+          });
+          svcCards.forEach(card => {
+            card.style.display = card.dataset.cat === filter ? '' : 'none';
+          });
+        }
+
+        // Scroll to top of catalog
+        document.querySelector('.catalog-section').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    /* ---- Reveal ---- */
+    const revealEls = document.querySelectorAll('.reveal');
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => ro.observe(el));
+  </script>
+</body>
+</html>
